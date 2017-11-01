@@ -2,7 +2,7 @@ This wiki contains notes about the implementation of the `Mutable Records` branc
 
 # Parser
 
-  1. Add extensions `MutableFields`
+  1. Add extension `MutableFields`
   2. Add the `mutable` keyword, treated as a keyword only when `MutableFields` is enabled
   3. The implementation is similar to strictness annotations (1), and results in a new construct `HsMutableTy` in `hsSyn`
   4. When `MutableFields` is enabled, `mutable` is always a keyword in types, and cannot be used a type variable.
