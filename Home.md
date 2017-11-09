@@ -49,11 +49,19 @@ We could capture these details using a type class like `PrimMonad`:
       type PrimState m
       primitive :: (State# (PrimState m) -> (# State (PrimState m), a #)) -> m a
 
+
+Mutable Wrappers
+----------------
+
 Using the class we can generate a *wrapper* for a mutable constructor as follows:
 
     wrapC xs = primitive (\s -> (# s, C xs #))
 
 Here the inner `C` corresponds to a use of the ordinary "pure" constructor, which is not exposed directly to programmers.  If there were strictness annotations, the wrapper should take care of those too, as usual.
+
+
+Type Checking Patterns
+----------------------
 
 When pattern matching with a mutable constructor, `C ps` where `C` is a mutable constructor and `ps` are nested patterns:
 
@@ -64,3 +72,14 @@ When pattern matching with a mutable constructor, `C ps` where `C` is a mutable 
   4. The patterns `ps` should be inspecting values of type:
       * `t'` for an ordinary non-mutable field, or
       * `Ref (PrimState m') t'` for a mutable field
+
+Checking Constructors
+---------------------
+
+Consider the following example:
+
+    data T :: (* -> *) -> * where
+      C :: mutbale Int -> m (T m)
+ 
+
+
