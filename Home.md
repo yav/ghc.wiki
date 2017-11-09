@@ -96,6 +96,12 @@ While 2) is more explicit, it has the undesirable side effect that the dictionar
 be stored with the constructor, which may be undesirable as it will make all objects of the type larger, and we really don't need it to be stored there.
 
 
+Relevant Locations in the Typechecker
+--------------------------------------
+
+`module TcTyClsDecls` validation of data declarations
+`tcDataConPat` in `TcPats`  type checking of constructor patters
+
 
 
 
