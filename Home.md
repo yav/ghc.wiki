@@ -59,6 +59,8 @@ Using the class we can generate a *wrapper* for a mutable constructor as follows
 
 Here the inner `C` corresponds to a use of the ordinary "pure" constructor, which is not exposed directly to programmers.  If there were strictness annotations, the wrapper should take care of those too, as usual.
 
+Note that this means that if the mutability will be happening in monad `m`, then we need a dictionary for `PrimMonad m`.  See "Checking Constructors" below for further discussion.
+
 
 Type Checking Patterns
 ----------------------
@@ -81,5 +83,20 @@ Consider the following example:
     data T :: (* -> *) -> * where
       C :: mutbale Int -> m (T m)
  
+It is interesting in that `m` is not fixed, but rather it is a parameter to `T`.   As we mentioned previously,
+to construct values with `C` we need a `PrimMonad` constraint.  Therefore the type for `C` should be:
+
+    C :: PrimMonad m => Int -> m (T m)
+
+We have at least two options:
+   1. Add a `PrimMonad` constraint implicitly
+   2. Requires that programmers write the constraint explicitly.
+
+While 2) is more explicit, it has the undesirable side effect that the dictionary for `PrimMonad` will
+be stored with the constructor, which may be undesirable as it will make all objects of the type larger, and we really don't need it to be stored there.
+
+
+
+
 
 
