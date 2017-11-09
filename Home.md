@@ -47,7 +47,15 @@ We could capture these details using a type class like `PrimMonad`:
 
     class Monad m => PrimMonad m where
       type PrimState m
-      primitive :: State# (PrimState m) -> (# State (PrimState m), a #)
+      primitive :: (State# (PrimState m) -> (# State (PrimState m), a #)) -> m a
+
+Using the class we can generate a *wrapper* for a mutable constructor as follows:
+
+    wrapC xs = primitive (\s -> (# s, C xs #))
+
+Here the inner `C` corresponds to a use of the ordinary "pure" constructor, which is not exposed directly to programmers.  If there were strictness annotations, the wrapper should take care of those too, as usual.
+
+
 
 
 
