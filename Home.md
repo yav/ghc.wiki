@@ -57,10 +57,10 @@ Here the inner `C` corresponds to a use of the ordinary "pure" constructor, whic
 
 When pattern matching with a mutable constructor, `C ps` where `C` is a mutable constructor and `ps` are nested patterns:
 
-  1. Lookup the type of the constructor, which will look something like `forall as. ts -> m T` 
-  2. Instantiate the `as` with unification variables, which would result in `ts'`, `m'`, and `T'`.
+  1. Lookup the type of the constructor, which will look something like `forall as bs. ts -> m T` 
+  2. Instantiate the `as` with unification variables, and `bs` with existentials,
+     which would result in `ts'`, `m'`, and `T'`.
   3. The input of the pattern (e.g., the scrutinee of a `case`) should be of type `T'`
   4. The patterns `ps` should be inspecting values of type:
       * `t'` for an ordinary non-mutable field, or
       * `Ref (PrimState m') t'` for a mutable field
-
