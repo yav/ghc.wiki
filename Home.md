@@ -29,24 +29,19 @@ The important part is that a mutable data constructor needs
 to know:
    1. the monad in which it operates
    2. the state-thread type
+   3. Which fields are mutable.
 
-When we pattern match with such a constructor, we generate values
-of type `Ref s`.  So we need a way to compute the type for `s` out
-of the (instantiated) type of the constructor.
+The monad is needed when we construct values with a mutable constructor.
 
-Observation: `s` will always be either a constant (e.g. `RealWorld` in the case
-of `IO` as in `T1`) or one of the quantified variables in the type
-of the constructor.   Note that in the last example, `T4`, `s` is
-actually existentially quantified even though it does not appear
-in the type of any of the fields directly---the reason is that
-it appears in the types of the mutable fields when matching.
+The state thread is needed when we pattern match with such a constructor:
+a mutable field of type `a` is matched as a value of type `Ref s a`,
+where `s` is the state thread.
 
-So, in the constructor we just need to remember if `s` is fixed,
-or the index of the variable (be it universal or existential) corresponding
-to `s`, and so when we check a pattern match, the constructor will
-get instantiated as usual, and we'll simply access the resulted instantiated
-type (i.e., either a unification variable, or a skolem one if `s` happened to be existential)
+Note that in some cases `s` may not appear anywhere in the resulting type
+(e.g. `T4`), in which case it is essentially **existentially** quantified.
 
+Another wrinke is that in some cases (e.g. `T1`) the state thread appears nowhere
+in the type but it can be computed from the type.
 
 
 
