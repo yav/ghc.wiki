@@ -43,6 +43,12 @@ Note that in some cases `s` may not appear anywhere in the resulting type
 Another wrinke is that in some cases (e.g. `T1`) the state thread appears nowhere
 in the type but it can be computed from the type.
 
+We could capture these details using a type class like `PrimMonad`:
+
+    class Monad m => PrimMonad m where
+      type PrimState m
+      primitive :: State# (PrimState m) -> (# State (PrimState m), a #)
+
 
 
 
