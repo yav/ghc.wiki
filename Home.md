@@ -99,8 +99,8 @@ be stored with the constructor, which may be undesirable as it will make all obj
 Relevant Locations in the Typechecker
 --------------------------------------
 
-`module TcTyClsDecls` validation of data declarations
-`tcDataConPat` in `TcPats`  type checking of constructor patters
+* `module TcTyClsDecls` validation of data declarations
+* `tcDataConPat` in `TcPats`  type checking of constructor patters
 
 
 
