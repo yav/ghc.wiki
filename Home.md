@@ -63,5 +63,5 @@ we compute the type of `p` as follows:
   3. The input of the pattern (e.g., the scrutinee of a `case`) sould be of type `T'`
   4. The patterns `p` should be inspecting values of type:
       * `t'` for an ordinary non-mutable field, or
-      * `Ref (PrimState m') t' for a mutable field
+      * `Ref (PrimState m') t'` for a mutable field
 
