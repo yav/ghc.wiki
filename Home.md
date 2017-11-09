@@ -55,13 +55,12 @@ Using the class we can generate a *wrapper* for a mutable constructor as follows
 
 Here the inner `C` corresponds to a use of the ordinary "pure" constructor, which is not exposed directly to programmers.  If there were strictness annotations, the wrapper should take care of those too, as usual.
 
-When pattern matching with a mutable constructor, `C p` where `C` is a mutable constructor with a single field,
-we compute the type of `p` as follows:
+When pattern matching with a mutable constructor, `C ps` where `C` is a mutable constructor and `ps` are nested patterns:
 
-  1. Lookup the type of the constructor, which will look something like `forall aa. ts -> m T` 
-  2. Instantiate the `as` with a unification variables, which would result in `ts'`, `m'`, and `T'`.
-  3. The input of the pattern (e.g., the scrutinee of a `case`) sould be of type `T'`
-  4. The patterns `p` should be inspecting values of type:
+  1. Lookup the type of the constructor, which will look something like `forall as. ts -> m T` 
+  2. Instantiate the `as` with unification variables, which would result in `ts'`, `m'`, and `T'`.
+  3. The input of the pattern (e.g., the scrutinee of a `case`) should be of type `T'`
+  4. The patterns `ps` should be inspecting values of type:
       * `t'` for an ordinary non-mutable field, or
       * `Ref (PrimState m') t'` for a mutable field
 
